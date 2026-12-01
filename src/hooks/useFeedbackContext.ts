@@ -1,5 +1,5 @@
 import { useContext } from 'react';
-import { FeedbackContext } from '../context/FeedbackContext';
+import { FeedbackContext } from '../context/FeedbackContextValue';
 import type { ContextValue } from '../types/types';
 
 export const useFeedbackContext = (): ContextValue => {

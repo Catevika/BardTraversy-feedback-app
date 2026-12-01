@@ -4,7 +4,7 @@ function FeedbackStats() {
 	const { feedback } = useFeedbackContext();
 
 	// Calculate ratings average
-	let average: number =
+	const average: number =
 		feedback.reduce((acc: number, cur) => {
 			return acc + cur.rating;
 		}, 0) / feedback.length;

@@ -1,8 +1,7 @@
-import { createContext, useState } from 'react';
+import { useState } from 'react';
 import { v4 as uuid } from 'uuid';
 import type { ContextValue, FeedBack } from '../types/types';
-
-const FeedbackContext = createContext<ContextValue | undefined>(undefined);
+import { FeedbackContext } from './FeedbackContextValue';
 
 export const FeedbackProvider = ({ children }: { children: React.ReactNode; }) => {
 	const [feedback, setFeedback] = useState([
@@ -81,4 +80,3 @@ export const FeedbackProvider = ({ children }: { children: React.ReactNode; }) =
 	);
 };
 
-export { FeedbackContext };

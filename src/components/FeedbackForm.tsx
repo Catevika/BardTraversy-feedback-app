@@ -1,25 +1,41 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import Card from './shared/Card';
 import Button from './shared/Button';
 import RatingSelect from './RatingSelect';
 import { useFeedbackContext } from '../hooks/useFeedbackContext';
 
 function FeedbackForm() {
-	const [text, setText] = useState('');
-	const [rating, setRating] = useState(10);
-	const [btnDisabled, setBtnDisabled] = useState(true);
+	const context = useFeedbackContext();
+	const editKey = context.feedbackEdit.edit
+		? context.feedbackEdit.item.id ?? 'edit'
+		: 'new';
+
+	return (
+		<FeedbackFormFields
+			key={editKey}
+			addFeedback={context.addFeedback}
+			updateFeedback={context.updateFeedback}
+			feedbackEdit={context.feedbackEdit}
+		/>
+	);
+}
+
+function FeedbackFormFields({
+	addFeedback,
+	updateFeedback,
+	feedbackEdit
+}: Pick<
+	ReturnType<typeof useFeedbackContext>,
+	'addFeedback' | 'updateFeedback' | 'feedbackEdit'
+>) {
+	const [text, setText] = useState(
+		feedbackEdit.edit ? feedbackEdit.item.text ?? '' : ''
+	);
+	const [rating, setRating] = useState(
+		feedbackEdit.edit ? feedbackEdit.item.rating ?? 10 : 10
+	);
+	const [btnDisabled, setBtnDisabled] = useState(!feedbackEdit.edit);
 	const [message, setMessage] = useState<string | null>('');
-
-	const { addFeedback, feedbackEdit, updateFeedback } =
-		useFeedbackContext();
-
-	useEffect(() => {
-		if (feedbackEdit.edit === true) {
-			setBtnDisabled(false);
-			if (feedbackEdit.item.text) setText(feedbackEdit.item.text);
-			if (feedbackEdit.item.rating) setRating(feedbackEdit.item.rating);
-		}
-	}, [feedbackEdit]);
 
 	const handleTextChange = (e: React.ChangeEvent<HTMLInputElement>) => {
 		if (text === '') {

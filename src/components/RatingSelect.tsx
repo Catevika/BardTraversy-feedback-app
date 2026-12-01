@@ -1,20 +1,11 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useFeedbackContext } from '../hooks/useFeedbackContext';
 
 function RatingSelect({ select }: { select: (rating: number) => void; }) {
-	const [selected, setSelected] = useState(10);
-
 	const { feedbackEdit } = useFeedbackContext();
-
-	useEffect(() => {
-		if (feedbackEdit.edit === true) {
-			if (feedbackEdit.item.rating) {
-				setSelected(feedbackEdit.item.rating);
-			}
-		} else {
-			setSelected(10);
-		}
-	}, [feedbackEdit]);
+	const [selected, setSelected] = useState(
+		feedbackEdit.edit ? feedbackEdit.item.rating ?? 10 : 10
+	);
 
 	const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
 		setSelected(+e.currentTarget.value);
